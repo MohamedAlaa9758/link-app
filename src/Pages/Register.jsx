@@ -16,12 +16,12 @@ export default function Register() {
     formState: { errors, touchedFields },
   } = useForm({
     defaultValues: {
-      name: "Ahmed",
-      email: "Ahmed@gmail.com",
-      password: "Ahmed@123",
-      rePassword: "Ahmed@123",
-      dateOfBirth: "02/02/2000",
-      gender: "male",
+      name: "",
+      email: "",
+      password: "",
+      rePassword: "",
+      dateOfBirth: "",
+      gender: "",
     },
     resolver: zodResolver(schema),
     mode: "onBlur",
@@ -79,9 +79,7 @@ export default function Register() {
           />
           <div className="flex gap-3">
             <Input
-              isInvalid={Boolean(
-                errors.dateOfBirth && touchedFields.dateOfBirth
-              )}
+              isInvalid={Boolean(errors.dateOfBirth && touchedFields.dateOfBirth)}
               errorMessage={errors.dateOfBirth?.message}
               variant="bordered"
               {...register("dateOfBirth")}
@@ -103,15 +101,13 @@ export default function Register() {
             Register
           </Button>
           <div>
-            If You have Accont please {" "}
+            If You have Accont please{" "}
             <Link to={"/login"} className="text-blue-500">
               Sign in
             </Link>{" "}
           </div>
 
-          {apiError && (
-            <span className="text-center text-red-500">{apiError}</span>
-          )}
+          {apiError && <span className="text-center text-red-500">{apiError}</span>}
         </form>
       </div>
     </>

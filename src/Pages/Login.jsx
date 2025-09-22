@@ -17,8 +17,8 @@ export default function Login() {
     formState: { errors, touchedFields },
   } = useForm({
     defaultValues: {
-      email: "Ahmed@gmail.com",
-      password: "Ahmed@123",
+      email: "",
+      password: "",
     },
     resolver: zodResolver(schema),
     mode: "onBlur",
@@ -70,9 +70,7 @@ export default function Login() {
               Sign up
             </Link>{" "}
           </div>
-          {apiError && (
-            <span className="text-center text-red-500">{apiError}</span>
-          )}
+          {apiError && <span className="text-center text-red-500">{apiError}</span>}
         </form>
       </div>
     </>
